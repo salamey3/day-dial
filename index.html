@@ -241,7 +241,7 @@ const fd=(s,o={weekday:'short',day:'numeric',month:'short'})=>dt(s).toLocaleDate
 const rel=s=>{const t=today();return s===t?'Today':s===plus(t,1)?'Tomorrow':fd(s)};
 const mins=s=>+s.slice(0,2)*60+ +s.slice(3,5),m2=m=>pad(Math.floor(m/60))+':'+pad(Math.floor(m%60)),mo=d=>d.getHours()*60+d.getMinutes();
 const span=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'');
-let T=[],P=[],EV={},CE={},cached=0,db=null,dbs='load',mcp=null,mcs='off',later='up',sel=today(),wk=monday(sel),day=today(),eid=null,ephase=null,wantProj=null,undo=null,tt=0,unsub=[],dbSeen={},showDone=false,fa=null,ready=false,lastTiles=[];
+let T=[],P=[],EV={},CE={},cached=0,db=null,dbs='load',mcp=null,mcs='off',later='up',sel=today(),wk=monday(sel),day=today(),eid=null,ephase=null,wantProj=null,undo=null,tt=0,unsub=[],dbSeen={},showDone=false,fa=null,ready=false,lastTiles=[],ha=0;
 const W={q:[],i:0,done:0,moved:0},tm={end:0,iv:0,ctx:null,up:false},seen=new Set();
 
 const area=k=>AREAS[k]||AREAS.personal,proj=id=>P.find(p=>p.id===id),inA=t=>!fa||(AREAS[t.area]?t.area:'personal')===fa;
@@ -299,7 +299,7 @@ function hero(){
  g+=`<text x="150" y="152" text-anchor="middle" font-size="46" font-weight="700">${hm(d)}</text><text x="150" y="178" text-anchor="middle" font-size="15" font-weight="600" style="fill:#9cbccf">${n?(op.length?`${dn} of ${n} done`:'All done'):'No tasks today'}</text>`;
  put($('dialD'),`<svg viewBox="-24 -24 348 348" role="img" aria-label="24-hour dial of today: ${evs.length} calendar events, ${tk.length} timed tasks, ${dn} of ${n} tasks done. Sunrise ${m2(r)}, sunset ${m2(s)}.">${g}</svg>`);
  const pr=$('prog');if(pr){pr.style.strokeDasharray=(n?100*dn/n:0)+' 100';pr.style.opacity=dn?1:0}
- const hd=$('hand');if(hd)hd.style.transform=`rotate(${m/4+180}deg)`;
+ const hd=$('hand');if(hd){ha+=((m/4+180-ha+540)%360)-180;hd.style.transform=`rotate(${ha}deg)`}
 }
 function row(t,o={}){
  const a=area(t.area),p=proj(t.projectId),ph=p?.phases?.find(x=>x.id===t.phase),td=today(),k=esc(t.id),q=o.p||'r',fo=t.focus===td,b=[];
