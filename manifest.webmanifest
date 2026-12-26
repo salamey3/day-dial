@@ -1,0 +1,16 @@
+{
+  "name": "Day dial",
+  "short_name": "Day dial",
+  "description": "A personal day planner: tasks, projects and a 24-hour dial of today.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2438e8",
+  "theme_color": "#2438e8",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
