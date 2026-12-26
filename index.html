@@ -34,6 +34,14 @@ b[dir],span[dir],h2[dir],h3[dir]{unicode-bidi:plaintext;text-align:left}
 @keyframes bump{40%{transform:scale(1.25)}}@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 @keyframes breathe{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.45);opacity:0}}
 #setb{color:var(--cy);margin-left:auto}#inst{margin-left:auto;min-height:44px;padding:0 16px;border-radius:12px;background:var(--cy);color:#02131c;font-weight:700}#inst:not([hidden])+#setb{margin-left:0}.sm{font-size:14px;color:var(--soft)}label.filel{display:grid;place-items:center;text-align:center}
+.al{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:start;padding:14px 0 12px;border-top:1px solid #12425a}.al:first-child{border-top:0}
+.al.new{animation:rise .4s ease-out both}.al b{display:block;overflow-wrap:anywhere}.alt{display:block;overflow-wrap:anywhere;white-space:pre-line}.alw{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.alb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.alb .quiet{padding:0 10px}.alb .go{margin-left:auto;min-height:44px;padding:0 16px}
+#alq{position:relative;margin-left:auto;color:var(--warn)}#alq b{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--warn);color:#02131c;font:700 13px/20px "Chakra Petch",Inter,system-ui,sans-serif;padding:0 5px}#alq:not([hidden])~#setb,#inst:not([hidden])~#alq{margin-left:0}
+#pick{background:#081c2d;border:1px dashed var(--edge);border-radius:16px;padding:14px;margin-top:12px}#pick p{font-weight:600}#pick div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}a.quiet{display:inline-grid;place-items:center;text-decoration:none;color:inherit}
+#al-l:empty{display:none}#al-more{width:100%;margin-top:8px}
+#s-acc{display:grid;gap:10px}#s-acc fieldset{border:0;margin:0;padding:0;display:grid}#s-acc legend{font-size:14px;font-weight:600;color:var(--soft);padding:0}#s-acc label{font-size:14px;font-weight:600;display:grid;gap:4px;color:var(--soft)}#s-acc label.chk{display:flex;font-size:15px;color:var(--ink)}
+#s-mu li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -73,7 +81,7 @@ b[dir],span[dir],h2[dir],h3[dir]{unicode-bidi:plaintext;text-align:left}
 @media(max-width:760px){#hero{grid-template-columns:minmax(0,1fr)}#dial{width:min(100%,310px)}}
 </style>
 <header id="top" class="band">
- <div class="hd"><p id="hello">Hello</p><button id="inst" data-act="inst" hidden>Install app</button><button class="ic" data-act="set" id="setb" aria-label="Settings and backup"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div><h1 id="date">Today</h1>
+ <div class="hd"><p id="hello">Hello</p><button id="inst" data-act="inst" hidden>Install app</button><button class="ic" data-act="go" data-to="alB" id="alq" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><b></b></button><button class="ic" data-act="set" id="setb" aria-label="Settings and backup"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div><h1 id="date">Today</h1>
  <div id="hero">
   <div id="dial"><svg id="deco" viewBox="-24 -24 348 348" aria-hidden="true"></svg><div id="dialD"></div><svg id="handS" viewBox="-24 -24 348 348" aria-hidden="true"><g id="hand"><path d="M150 44V6" stroke="#eaffff" stroke-width="4" stroke-linecap="round"/><circle id="pingc" cx="150" cy="24" r="6" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="150" cy="24" r="5" fill="#22d3ee" stroke="#fff" stroke-width="2"/></g></svg></div>
   <div id="side">
@@ -84,6 +92,7 @@ b[dir],span[dir],h2[dir],h3[dir]{unicode-bidi:plaintext;text-align:left}
   </div>
  </div>
 </header>
+<div class="band" id="alB" hidden><section class="pnl" id="alS" aria-labelledby="alH"><div class="hd"><h2 class="st" id="alH"><svg class="i" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>Alerts</h2><span class="chip" id="al-n" style="margin-left:auto"></span></div><ul id="al-l"></ul><button class="quiet" id="al-more" data-act="almore" hidden></button><ul id="al-u" hidden></ul></section></div>
 
 <style>
 #areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 4px}
@@ -138,8 +147,8 @@ b[dir],span[dir],h2[dir],h3[dir]{unicode-bidi:plaintext;text-align:left}
 <section class="band" id="cols">
  <div class="pnl" id="dayS">
   <div class="hd"><h2 class="st"><svg class="i" viewBox="0 0 24 24"><path d="M5 6h14v14H5zM5 10h14M9 4v4M15 4v4"/></svg><span id="dayh">Today</span></h2><div class="wk"><button class="ic" data-act="wk" data-n="-1" id="wkb" aria-label="Previous week"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="quiet" data-act="now" id="wkn">Today</button><button class="ic" data-act="wk" data-n="1" id="wkf" aria-label="Next week"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-  <div id="week"></div><div id="tl"></div>
-  <p id="cst">Google Calendar isn't connected to this app yet.</p>
+  <div id="pick" hidden></div><div id="week"></div><div id="tl"></div>
+  <p id="cst"></p>
  </div>
  <div class="pnl" id="laterS">
   <h2 class="st"><svg class="i" viewBox="0 0 24 24"><path d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01"/></svg>Everything else</h2>
@@ -194,6 +203,7 @@ label.chk{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44p
  <label>Date<input id="t-date" type="date"></label><label>Time<input id="t-time" type="time"></label>
  <label class="w2">Repeats<select id="t-rep"><option value="">Never</option><option value="day">Every day</option><option value="work">Monday to Friday</option><option value="week">Every week</option><option value="month">Every month</option></select></label>
  <button type="button" class="quiet w2" id="t-gl" data-act="gcal" hidden>Add to Google Calendar, for a phone alert</button>
+ <label class="chk w2" id="t-gxl" hidden><input type="checkbox" id="t-gx">Keep it on Google Calendar</label>
  <label class="w2">Notes<textarea id="t-notes" dir="auto" rows="3" maxlength="4000"></textarea></label>
  <div class="acts2"><button type="button" class="quiet" data-act="delt" id="t-del">Delete</button><button type="button" class="quiet" data-act="close">Cancel</button><button class="go">Save</button></div></form></dialog>
 <dialog id="pD" aria-labelledby="pH"><h2 id="pH" class="st">New project</h2><form id="pF" autocomplete="off">
@@ -216,7 +226,8 @@ label.chk{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44p
 <dialog id="sD" aria-labelledby="sH"><h2 id="sH" class="st">Settings and backup</h2><form id="sF" autocomplete="off">
  <label class="w2">Your name, for the greeting<input id="s-name" dir="auto" maxlength="40"></label>
  <div class="w2"><button type="button" class="quiet" data-act="loc" id="s-loc" style="width:100%">Use my location for sunrise and sunset</button><p id="s-locp" class="sm" style="margin-top:6px"></p></div>
- <p class="w2 sm">Your tasks and projects are stored on this phone only. Save a backup now and then, and always before clearing your browser's data.</p>
+ <div class="w2" id="s-acc"></div>
+ <p class="w2 sm" id="s-where"></p>
  <button type="button" class="quiet" data-act="backup" id="s-bk">Save a backup</button>
  <label class="quiet filel" for="s-file">Restore a backup</label><input id="s-file" type="file" accept="application/json,.json" class="sr">
  <p id="s-msg" class="w2 sm" role="status"></p>
@@ -249,7 +260,7 @@ const cmp=(a,b)=>(a.due||'9').localeCompare(b.due||'9')||(a.time||'99').localeCo
 const wcmp=(a,b)=>{const td=today(),n=mo(new Date())+60,f=x=>x.focus===td?0:x.due<td?1:x.time?(mins(x.time)<=n?2:4):3;return f(a)-f(b)||(a.focusAt||0)-(b.focusAt||0)||cmp(a,b)};
 const openNow=()=>{const td=today();return T.filter(t=>!t.done&&t.due&&t.due<=td).sort(wcmp)};
 const doneOn=s=>T.filter(t=>t.done&&t.doneAt&&iso(new Date(t.doneAt))===s);
-const dup=e=>T.some(t=>t.gcal&&t.title===e.title&&t.due===e.d0&&t.time===hm(e.s));
+const dup=e=>T.some(t=>t.gid===e.id||(e.dd&&t.id===e.dd));
 const evAll=()=>Object.values(EV).flat().filter(e=>!dup(e)).sort((a,b)=>a.s-b.s),evOn=s=>evAll().filter(e=>e.d0<=s&&e.d1>=s);
 function put(el,h){const f=document.activeElement?.id;el.innerHTML=h;if(f&&document.activeElement?.id!==f)$(f)?.focus({preventScroll:true})}
 function sun(d){const L=S.lat??35,G=S.lon??-d.getTimezoneOffset()/4,r=Math.PI/180,n=Math.round((dt(iso(d))-new Date(d.getFullYear(),0,0))/864e5),B=2*Math.PI*(n-81)/364,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=-23.44*Math.cos(2*Math.PI*(n+10)/365)*r,H=Math.acos((Math.sin(-.833*r)-Math.sin(L*r)*Math.sin(dec))/(Math.cos(L*r)*Math.cos(dec)))/r*4,noon=720-4*G-eot-d.getTimezoneOffset();return[noon-H,noon+H]}
@@ -323,7 +334,7 @@ function dayDraw(){
  if(any.length)h+=`<div class="sec"><h3>Any time</h3></div><ul>${any.map(t=>row(t,{p:'d'})).join('')}</ul>`;
  if(dn.length)h+=`<button class="quiet" id="dnb" data-act="dn" aria-expanded="${showDone}" style="margin-top:14px">${dn.length} done${showDone?', hide':', show'}</button>`+(showDone?`<ul>${dn.map(t=>row(t,{p:'x'})).join('')}</ul>`:'');
  if(!h)h=dbs==='ok'&&!T.length&&!P.length?`<div id="first"><h3>Start here</h3><ol><li>Add a task above. Try typing: Call the bank tomorrow 3pm</li><li>Add a project below and list its phases.</li><li>Each morning, tap the glowing button at the bottom to go through your day.</li></ol></div>`:`<p class="nil">${dbs==='load'?'Loading your tasks…':fa?'Nothing in this area for this day.':'Nothing planned for this day.'}</p>`;
- put($('tl'),h);
+ put($('tl'),h);$('cst').textContent=cstText();pickDraw();
 }
 function laterDraw(){
  const td=today(),A=T.filter(inA),by={up:A.filter(t=>!t.done&&t.due>td),some:A.filter(t=>!t.done&&!t.due),done:A.filter(t=>t.done)},q=$('q').value.trim().toLowerCase();
@@ -349,7 +360,7 @@ function stats(){
 }
 function draw(){
  if(day!==today()){if(sel===day){sel=today();wk=monday(sel)}day=today()}
- hero();areasDraw();dayDraw();laterDraw();projects();stats();if($('wD').open)walkDraw();
+ hero();alDraw();areasDraw();dayDraw();laterDraw();projects();stats();if($('wD').open)walkDraw();
  if(dbs==='ok'){T.forEach(t=>seen.add(t.id));ready=true}
  $('note').hidden=dbs==='ok'||dbs==='load';$('note').textContent=dbs==='slow'?"Your saved tasks can't be reached yet. What you see may be out of date.":"This browser is blocking storage, so tasks can't be saved here.";
 }
@@ -363,10 +374,10 @@ async function tick(id,quiet){
  const t=T.find(x=>x.id===id);if(!t||!can())return false;
  if(t.done)return save('tasks/'+id,d=>d.update({done:false,doneAt:null}));
  if(!await save('tasks/'+id,d=>d.update({done:true,doneAt:Date.now()})))return false;let n=null,due;
- if(t.repeat){n=nid();due=nextDue(t);await save('tasks/'+n,d=>d.set({...strip(t),done:false,doneAt:null,focus:null,gcal:null,due,rday:t.rday||(t.due?dt(t.due).getDate():null),created:Date.now()}))}
+ if(t.repeat){n=nid();due=nextDue(t);await save('tasks/'+n,d=>d.set({...strip(t),done:false,doneAt:null,focus:null,gcal:null,gid:null,gc:null,gsig:null,due,rday:t.rday||(t.due?dt(t.due).getDate():null),created:Date.now()}))}
  if(!quiet)toast(n?'Done. Next one: '+rel(due):'Done: '+t.title,()=>{save('tasks/'+id,d=>d.update({done:false,doneAt:null}));if(n)save('tasks/'+n,d=>d.delete())});return true}
-function openT(t){eid=t.id||null;ephase=t.phase||null;$('tH').textContent=eid?'Edit task':'New step';$('t-del').hidden=!eid;$('t-title').value=t.title||'';$('t-area').value=AREAS[t.area]?t.area:'personal';$('t-proj').value=t.projectId||'';$('t-date').value=t.due||'';$('t-time').value=t.time||'';$('t-rep').value=t.repeat||'';$('t-notes').value=t.notes||'';gl();$('tD').showModal()}
-function gl(){$('t-gl').hidden=!($('t-time').value&&$('t-title').value.trim())}
+function openT(t){eid=t.id||null;ephase=t.phase||null;$('tH').textContent=eid?'Edit task':'New step';$('t-del').hidden=!eid;$('t-title').value=t.title||'';$('t-area').value=AREAS[t.area]?t.area:'personal';$('t-proj').value=t.projectId||'';$('t-date').value=t.due||'';$('t-time').value=t.time||'';$('t-rep').value=t.repeat||'';$('t-notes').value=t.notes||'';$('t-gx').checked=!t.gx;gl();$('tD').showModal()}
+function gl(){$('t-gl').hidden=!!tok||!($('t-time').value&&$('t-title').value.trim());$('t-gxl').hidden=!tok||!!PR.nocal||!PR.cal}
 function openP(p){eid=p?.id||null;$('pH').textContent=p?'Edit project':'New project';$('p-del').hidden=!p;$('p-name').value=p?.name||'';$('p-ph').value=(p?.phases||[]).map(x=>x.name).join('\n');const c=p?p.color||0:P.length%COL.length;($('pc'+c)||$('pc0')).checked=true;$('pD').showModal()}
 
 const wValid=id=>{const t=T.find(x=>x.id===id);return t&&!t.done&&t.due&&t.due<=today()?t:null};
@@ -406,7 +417,7 @@ $('add').addEventListener('submit',async e=>{e.preventDefault();const o=parse($(
  if(await save('tasks/'+nid(),d=>d.set({title:o.title,area:o.area||$('a-area').value,due:o.due,time:o.time||null,repeat:o.repeat||null,rday:o.due?dt(o.due).getDate():null,projectId:o.projectId||null,phase:p?.phases?.find(x=>!x.done)?.id||null,notes:'',focus:null,done:false,doneAt:null,created:Date.now()}))){$('a-title').value='';hint();toast('Added to '+(o.due?rel(o.due):'tasks with no date')+(o.time?' at '+o.time:''))}});
 $('tF').addEventListener('submit',async e=>{e.preventDefault();const title=$('t-title').value.trim();if(!title||!can())return;const cur=T.find(x=>x.id===eid),rep=$('t-rep').value||null,time=$('t-time').value||null,due=$('t-date').value||(time||rep?today():null);
  const pid=$('t-proj').value||null,pr=proj(pid);let phase=cur?.phase||ephase;if(!pr)phase=null;else if(!pr.phases?.some(x=>x.id===phase))phase=pr.phases?.find(x=>!x.done)?.id||null;
- const o={title,area:$('t-area').value,projectId:pid,phase,due,time,repeat:rep,rday:due?dt(due).getDate():null,notes:$('t-notes').value.trim()},id=eid||nid();
+ const o={title,area:$('t-area').value,projectId:pid,phase,due,time,repeat:rep,rday:due?dt(due).getDate():null,notes:$('t-notes').value.trim(),...(tok&&!PR.nocal&&PR.cal?{gx:!$('t-gx').checked}:{})},id=eid||nid();
  if(await save('tasks/'+id,d=>eid?d.update(o):d.set({...o,focus:null,done:false,doneAt:null,created:Date.now()})))$('tD').close()});
 for(const i of['t-title','t-date','t-time'])$(i).addEventListener('input',gl);
 $('pF').addEventListener('submit',async e=>{e.preventDefault();const name=$('p-name').value.trim();if(!name||!can())return;const id=eid,old=[...(proj(id)?.phases||[])];
@@ -422,22 +433,130 @@ function boot(){
  const nav={top:'n-top',dayS:'n-dayS',laterS:'n-dayS',proj:'n-proj',wkS:'n-wkS'};
  if('IntersectionObserver'in window){const inView=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#dock [aria-current]').forEach(x=>x.removeAttribute('aria-current'));$(nav[e.target.id])?.setAttribute('aria-current','true')}},{rootMargin:'-35% 0px -55% 0px'});Object.keys(nav).forEach(i=>$(i)&&inView.observe($(i)))}
 }
+// Online side. Everything works without it; signing in with Google adds sync, the calendar and alerts.
+const API='https://ajrrmropskvutjizulkb.supabase.co/functions/v1/daydial',HERE=location.origin+location.pathname.replace(/index\.html$/,'');
+const PAL=['#fbbf24','#2ee59d','#38bdf8','#f472b6','#a78bfa','#fb923c'],gdel=new Set(),flap={};
+const EMSG={setup:"Google sign-in isn't switched on yet.",denied:'Sign-in was cancelled.',scope:'Google Calendar access was not given, so sign-in stopped. Try again and allow the calendar.',owner:'This planner belongs to a different Google account.',google:'Google sign-in did not finish. Try again.'};
+let tok=null,A=[],MU=[],PR={},CL=[],showUn=false,calBusy=false,calAgain=false,calAt=0,calT=0,syncAt=0,inboxUrl='',pend=null,dp=null;
+try{tok=localStorage.getItem('dial-tok')||null}catch{}
+async function api(op,b={}){
+ if(!tok)throw{code:'auth'};let r;
+ try{r=await fetch(API+'/api',{method:'POST',headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:JSON.stringify({op,...b})})}catch{throw{code:'net'}}
+ if(r.status===401){signedOut();toast('You have been signed out. Sign in again in Settings.');throw{code:'auth'}}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.err||'server'};return j}
+function signedOut(){tok=null;try{localStorage.removeItem('dial-tok');localStorage.removeItem('dial-cal')}catch{}setS({email:null});EV={};CL=[];cached=0;mcs='off';inboxUrl='';draw()}
 function makeDb(){
- const K='dial-data',read=()=>{let o;try{o=JSON.parse(localStorage.getItem(K))}catch{}o=o&&typeof o==='object'?o:{};o.tasks??={};o.projects??={};return o};
+ const K='dial-data',KM='dial-sync',CO=['tasks','projects','alerts','mutes','prefs'];
+ const read=()=>{let o;try{o=JSON.parse(localStorage.getItem(K))}catch{}o=o&&typeof o==='object'?o:{};for(const c of CO)o[c]=o[c]&&typeof o[c]==='object'?o[c]:{};return o};
+ const readM=()=>{let o;try{o=JSON.parse(localStorage.getItem(KM))}catch{}o=o&&typeof o==='object'?o:{};o.cur=+o.cur||0;o.d=o.d&&typeof o.d==='object'?o.d:{};o.t=o.t&&typeof o.t==='object'?o.t:{};return o};
  try{localStorage.setItem('dial-test','1');localStorage.removeItem('dial-test')}catch{return null}
- let D=read();const L={tasks:[],projects:[]},snap=n=>({docs:Object.entries(D[n]).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}}),emit=n=>L[n].forEach(f=>f(snap(n)));
- const put=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch{D=read();throw{code:'quota_exceeded'}}try{navigator.storage?.persist?.()}catch{}};
- addEventListener('storage',e=>{if(e.key===K){D=read();emit('tasks');emit('projects')}});
+ let D=read(),M=readM(),busy=false,again=false,timer=0,step=300;const L={};CO.forEach(c=>L[c]=[]);
+ const snap=n=>({docs:Object.entries(D[n]).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}}),emit=n=>L[n].forEach(f=>f(snap(n)));
+ const put=()=>{try{localStorage.setItem(K,JSON.stringify(D));localStorage.setItem(KM,JSON.stringify(M))}catch{D=read();M=readM();throw{code:'quota_exceeded'}}try{navigator.storage?.persist?.()}catch{}};
+ const mark=(n,i)=>{const p=n+'/'+i;M.d[p]=Math.max(Date.now(),(M.t[p]||0)+1)},kick=(ms=700)=>{clearTimeout(timer);timer=setTimeout(sync,ms)};
+ // Sends what changed here, then takes in what changed elsewhere. A change made here while offline waits and goes up later.
+ async function sync(full,first){
+  if(!tok)return;if(busy){again=true;return}busy=true;let wait=50;
+  try{const sent=Object.entries(M.d).slice(0,step),changes=sent.map(([p,ts])=>{const k=p.indexOf('/'),n=p.slice(0,k),i=p.slice(k+1),d=D[n]?.[i];return{coll:n,id:i,ts,del:!d,data:d||{}}});
+   const res=await api('sync',{cursor:full===true?0:M.cur,changes}),ch=new Set();step=300;
+   for(const[p,ts]of sent){M.t[p]=ts;if(M.d[p]===ts)delete M.d[p]}
+   for(const x of res.docs){const p=x.coll+'/'+x.id;if(!D[x.coll])continue;M.t[p]=Math.max(M.t[p]||0,x.ts||0);if(M.d[p])continue;const cur=D[x.coll][x.id];
+    if(x.del){if(cur){delete D[x.coll][x.id];ch.add(x.coll)}}else if(JSON.stringify(cur)!==JSON.stringify(x.data)){D[x.coll][x.id]=x.data;ch.add(x.coll)}}
+   if(first===true){const have=new Set(res.docs.map(x=>x.coll+'/'+x.id));for(const n of['tasks','projects','prefs'])for(const i of Object.keys(D[n]))if(!have.has(n+'/'+i))mark(n,i)}
+   M.cur=res.cursor;put();ch.forEach(emit);syncAt=Date.now();if(res.more||Object.keys(M.d).length)again=true}
+  catch(e){if(e?.code==='bad'||e?.code==='too_big'){if(step===1){const p=Object.keys(M.d)[0];if(p)delete M.d[p];try{put()}catch{}}step=1;again=true}else if(e?.code!=='auth'){again=Object.keys(M.d).length>0;wait=20000}}
+  finally{busy=false;if(again&&tok){again=false;kick(wait)}}}
+ addEventListener('storage',e=>{if(e.key===K||e.key===KM){D=read();M=readM();CO.forEach(emit)}});
  return{collection:n=>({onSnapshot(f){L[n].push(f);f(snap(n))}}),
-  doc:p=>{const[n,i]=p.split('/');return{async set(d){D[n][i]=d;put();emit(n)},async update(d){if(!D[n][i])throw{code:'invalid_argument'};D[n][i]={...D[n][i],...d};put();emit(n)},async delete(){delete D[n][i];put();emit(n)}}},
-  dump:()=>D,load(o){D={tasks:o.tasks,projects:o.projects};put();emit('tasks');emit('projects')}}}
-let pend=null,dp=null;
+  doc:p=>{const k=p.indexOf('/'),n=p.slice(0,k),i=p.slice(k+1);return{
+   async set(d){D[n][i]=d;mark(n,i);put();emit(n);kick()},
+   async update(d){if(!D[n][i])throw{code:'invalid_argument'};D[n][i]={...D[n][i],...d};mark(n,i);put();emit(n);kick()},
+   async delete(){const o=D[n][i];delete D[n][i];mark(n,i);put();emit(n);kick();if(n==='tasks'&&o?.gid)calGone(o)}}},
+  dump:()=>({tasks:D.tasks,projects:D.projects}),
+  load(o){const old=D;D={...D,tasks:o.tasks,projects:o.projects};for(const n of['tasks','projects']){for(const i of Object.keys(old[n]))mark(n,i);for(const i of Object.keys(D[n]))mark(n,i)}put();emit('tasks');emit('projects');kick()},
+  sync,pending:()=>Object.keys(M.d).length}}
+
+// Google Calendar, both ways. A dated task gets an event; an event changed in Google changes the task; events made in Google show on the day.
+const zone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch{return'UTC'}};
+const sig=t=>[t.title,t.due,t.time||''].join('|'),esig=e=>[e.raw,e.d0,e.all?'':hm(e.s)].join('|');
+const evOf=t=>({title:t.title,due:t.due,time:t.time||null,tz:zone(),dur:30,notes:t.notes||'',dd:t.id});
+function normEv(e){const i=CL.findIndex(x=>x.id===e.cal),c=CL[i]||{},all=!e.start.dateTime,st=all?dt(e.start.date.slice(0,10)):new Date(e.start.dateTime),en=all?dt((e.end?.date||e.start.date).slice(0,10)):new Date(e.end?.dateTime||e.start.dateTime),d0=iso(st),l=iso(new Date(en-1));
+ return{id:e.id,dd:e.dd,calId:e.cal,title:e.title||'Busy',raw:e.title||'',s:st,e:en,all,d0,d1:l<d0?d0:l,c:PAL[Math.max(i,0)%PAL.length],cal:c.name||'Calendar',loc:e.loc||''}}
+function setCal(c){CL=c.cals||[];const ev={};for(const e of c.events||[])(ev[e.cal]??=[]).push(normEv(e));EV=ev;cached=c.at||Date.now();mcs='ok'}
+const calSoon=(ms=1200)=>{clearTimeout(calT);calT=setTimeout(pullCal,ms)};
+function calGone(o){if(!tok)return;gdel.add(o.gid);setS({gq:[...(S.gq||[]),{cal:o.gc||'primary',gid:o.gid}].slice(-200)});calSoon(400)}
+async function pullCal(){
+ if(!tok)return;if(calBusy){calAgain=true;return}calBusy=true;calAt=Date.now();if(mcs==='off')mcs='load';
+ try{const a=monday(today()),res=await api('cal',{from:new Date(a+'T00:00:00').toISOString(),to:new Date(plus(a,42)+'T00:00:00').toISOString(),...(Array.isArray(PR.show)?{use:PR.show}:{})});
+  setCal({cals:res.cals,events:res.events});try{localStorage.setItem('dial-cal',JSON.stringify({at:cached,cals:res.cals,events:res.events}))}catch{}
+  draw();if($('sD').open)accDraw();await recon(res.used.filter(i=>!res.errs.includes(i)))}
+ catch(e){if(e?.code!=='auth'){mcs=e?.code==='google'?'re':'err';draw()}}
+ finally{calBusy=false;if(calAgain){calAgain=false;calSoon(600)}}}
+async function recon(okc){
+ if(!tok||!db||!dbSeen.tasks)return;const td=today(),lo=monday(td),hi=plus(lo,42),all=Object.values(EV).flat(),by=new Map(all.map(e=>[e.id,e])),prim=CL.find(c=>c.primary)?.id;let n=0,did=false;
+ const up=(id,o)=>{flap[id]=(flap[id]||0)+1;return db.doc('tasks/'+id).update(o).catch(()=>{})},fromEv=e=>({title:e.raw||undefined,due:e.d0,time:e.all?null:hm(e.s),rday:dt(e.d0).getDate(),gsig:esig(e)}),clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==undefined));
+ for(const x of[...(S.gq||[])]){try{await api('caldel',x);did=true}catch(e){if(e?.code!=='forbidden'&&e?.code!=='bad')return}setS({gq:(S.gq||[]).filter(y=>y.gid!==x.gid)})}
+ if(PR.nocal){if(did)calSoon(1500);return}
+ for(const t0 of[...T]){if(n>=25)break;const t=T.find(x=>x.id===t0.id);if(!t||(flap[t.id]||0)>8)continue;
+  try{
+   if(t.gid&&(gdel.has(t.gid)||(S.gq||[]).some(x=>x.gid===t.gid))){await up(t.id,{gid:null,gc:null,gsig:null});continue}
+   if(t.gid){const e=by.get(t.gid);
+    if(!t.due||t.gx){n++;await api('caldel',{cal:t.gc,gid:t.gid});await up(t.id,{gid:null,gc:null,gsig:null});did=true}
+    else if(sig(t)!==t.gsig){n++;const res=await api('calput',{cal:t.gc,gid:t.gid,ev:evOf(t)});await up(t.id,res.gone?{gid:null,gc:null,gsig:null,gx:true}:{gsig:sig(t)});did=true}
+    else if(e){if(esig(e)!==t.gsig)await up(t.id,clean(fromEv(e)))}
+    else if(t.due>=lo&&t.due<hi&&okc.includes(t.gc==='primary'?prim:t.gc)){n++;const res=await api('calget',{cal:t.gc,gid:t.gid});
+     if(res.gone)await up(t.id,{gid:null,gc:null,gsig:null,gx:true});else{const e2=normEv(res.ev);if(esig(e2)!==t.gsig)await up(t.id,clean(fromEv(e2)))}}
+   }else if(PR.cal&&t.due&&!t.done&&!t.gx&&t.due>=td){const ex=all.find(e=>e.dd===t.id);
+    if(ex)await up(t.id,{gid:ex.id,gc:ex.calId,gsig:esig(ex)});
+    else{n++;const res=await api('calput',{cal:PR.cal,ev:evOf(t)});await up(t.id,{gid:res.gid,gc:res.cal,gsig:sig(t)});did=true}}
+  }catch(e){if(e?.code==='net'||e?.code==='auth'||e?.code==='google')break}}
+ if(did)calSoon(1500)}
+function pickDraw(){const w=CL.filter(c=>c.write),on=!!tok&&mcs==='ok'&&!PR.cal&&!PR.nocal&&w.length>0;$('pick').hidden=!on;if(on)put($('pick'),`<p>Which Google calendar should your dated tasks go on?</p><div>${w.map((c,i)=>`<button class="quiet" id="pk-${i}" data-act="pickcal" data-c="${esc(c.id)}"><span dir="auto">${esc(c.name)}</span></button>`).join('')}<button class="quiet" id="pk-no" data-act="pickcal" data-c="">None, keep tasks off the calendar</button></div>`)}
+const cstText=()=>!tok?'Sign in with Google in Settings to see your calendar here and keep your tasks on it.':mcs==='re'?'Google needs you to sign in again. Open Settings.':mcs==='err'?"Couldn't reach Google Calendar."+(cached?' Showing the copy from '+hm(new Date(cached))+'.':''):cached?'Google Calendar, updated '+hm(new Date(cached))+(PR.nocal||!PR.cal?'.':'. Dated tasks are kept on it.'):'Loading your calendar…';
+
+// Alerts: important email and messages. Each one can be cleared, turned into a task, or its sender muted.
+const SRC={email:['Email','#38bdf8','M4 6h16v12H4zM4 7l8 6 8-6'],whatsapp:['WhatsApp','#2ee59d','M12 4a8 8 0 0 0-6.9 12L4 20l4.2-1.1A8 8 0 1 0 12 4z'],sms:['SMS','#fbbf24','M5 5h14v10H10l-5 4z']};
+const muted=a=>!!a.key&&MU.some(m=>m.id===a.key),byNew=(a,b)=>(b.at||0)-(a.at||0);
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':fd(iso(new Date(t)))};
+function alRow(a){const c=SRC[a.src]||['Message','#a78bfa',SRC.sms[2]],k=esc(a.id),link=typeof a.link==='string'&&/^https:\/\/mail\.google\.com\//.test(a.link);
+ return `<li class="al" style="--c:${c[1]}"><span class="tic">${I(c[2])}</span><div><b dir="auto">${esc(a.from||c[0])}</b>${a.title?`<span class="alt" dir="auto">${esc(a.title)}</span>`:''}${a.text?`<span class="alt" dir="auto">${esc(a.text)}</span>`:''}<span class="alw">${esc([c[0],a.why,a.at?ago(a.at):''].filter(Boolean).join(' · '))}</span></div><div class="alb">${link?`<a class="quiet" id="ao-${k}" href="${esc(a.link)}" target="_blank" rel="noopener">Open</a>`:''}<button class="quiet" id="at-${k}" data-act="altask" data-id="${k}">Add as task</button>${a.key?`<button class="quiet" id="am-${k}" data-act="almute" data-id="${k}">Mute sender</button>`:''}<button class="go" id="ad-${k}" data-act="aldone" data-id="${k}">Done</button></div></li>`}
+function alDraw(){
+ const live=A.filter(a=>a.st!=='done'&&!muted(a)),imp=live.filter(a=>a.imp===true).sort(byNew),un=live.filter(a=>a.imp==null).sort(byNew);
+ $('alB').hidden=!tok||!(imp.length+un.length);$('alq').hidden=!tok||!imp.length;$('alq').lastElementChild.textContent=imp.length;$('alq').setAttribute('aria-label',`${imp.length} ${imp.length>1?'alerts need':'alert needs'} you`);$('al-n').textContent=imp.length?imp.length+(imp.length>1?' need you':' needs you'):'Nothing urgent';
+ put($('al-l'),imp.slice(0,30).map(alRow).join(''));
+ $('al-more').hidden=!un.length;$('al-more').textContent=`${un.length} new ${un.length>1?'messages':'message'} not checked yet${showUn?', hide':', show'}`;$('al-more').setAttribute('aria-expanded',showUn);
+ $('al-u').hidden=!showUn||!un.length;put($('al-u'),showUn?un.slice(0,40).map(alRow).join(''):'')}
+const syncLine=()=>(syncAt?'Last synced at '+hm(new Date(syncAt))+'.':'Syncing…')+(db?.pending()?` ${db.pending()} change${db.pending()>1?'s':''} waiting to go up.`:'');
+function accDraw(){
+ const el=$('s-acc');
+ if(!tok){el.innerHTML=`<p class="sm">Sign in with Google to keep your tasks safe online, sync them with Google Calendar both ways, and get alerts from email and messages.</p><button type="button" class="go" data-act="gin" id="s-gin">Sign in with Google</button>`;$('s-where').textContent='Until you sign in, your tasks and projects are stored on this phone only. Save a backup now and then.';return}
+ const w=CL.filter(c=>c.write),shown=Array.isArray(PR.show)?PR.show:CL.filter(c=>c.sel).map(c=>c.id);
+ el.innerHTML=`<p class="sm">Signed in${S.email?' as <b>'+esc(S.email)+'</b>':''}. ${syncLine()}</p>${mcs==='re'?'<button type="button" class="go" data-act="gin" id="s-gin">Reconnect Google</button>':''}
+ <label class="chk"><input type="checkbox" id="s-cal" ${PR.nocal||!PR.cal?'':'checked'}>Put dated tasks on Google Calendar</label>
+ ${w.length?`<label>Tasks go to this calendar<select id="s-calid">${w.map(c=>`<option value="${esc(c.id)}" ${(PR.cal?c.id===PR.cal:c.primary)?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
+ ${CL.length?`<fieldset><legend>Calendars to show</legend>${CL.map(c=>`<label class="chk"><input type="checkbox" data-cal="${esc(c.id)}" ${shown.includes(c.id)?'checked':''}><span dir="auto">${esc(c.name)}</span></label>`).join('')}</fieldset>`:''}
+ <label>Forwarding address for WhatsApp and SMS<input id="s-in" readonly value="${esc(inboxUrl)}" placeholder="Loading…"></label><button type="button" class="quiet" data-act="cpin" id="s-cp">Copy the address</button>
+ <div id="s-mu">${MU.length?`<p class="sm">Muted senders</p><ul>${MU.map(m=>`<li><span dir="auto">${esc(m.name||m.id)}</span><button type="button" class="quiet" data-act="unmute" data-k="${esc(m.id)}">Unmute</button></li>`).join('')}</ul>`:'<p class="sm">No muted senders.</p>'}</div>
+ <button type="button" class="quiet" data-act="gout" id="s-out">Sign out</button>`;
+ $('s-where').textContent='Your tasks and projects are stored on this phone and in your private online store.'}
+function accOpen(){accDraw();if(tok)api('me').then(m=>{setS({email:m.email});inboxUrl=m.inbox;if(!m.google&&mcs!=='re'){mcs='re';draw()}accDraw()}).catch(()=>{})}
+const setP=o=>{if(!can())return;const{id,...cur}=PR;save('prefs/main',d=>d.set({...cur,...o})).then(()=>calSoon(300))};
+$('s-acc').addEventListener('change',e=>{const t=e.target;if(t.id==='s-cal')setP(t.checked?{nocal:false,cal:PR.cal||$('s-calid')?.value||CL.find(c=>c.primary)?.id||'primary'}:{nocal:true});else if(t.id==='s-calid')setP({cal:t.value});else if(t.dataset.cal)setP({show:[...$('s-acc').querySelectorAll('[data-cal]')].filter(x=>x.checked).map(x=>x.dataset.cal)})});
 Object.assign(ACT,{
  gcal:()=>{const s=new Date(($('t-date').value||today())+'T'+$('t-time').value+':00'),f=x=>iso(x).replace(/-/g,'')+'T'+hm(x).replace(':','')+'00';window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent($('t-title').value.trim())+'&dates='+f(s)+'/'+f(new Date(+s+18e5)),'_blank','noopener')},
- set:()=>{pend=null;$('s-rs').hidden=true;$('s-name').value=S.name||'';$('s-locp').textContent=S.lat!=null?'Using your saved location.':'Using a rough guess from your time zone.';$('s-msg').textContent=S.bk?'Last backup: '+new Date(S.bk).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'.':'No backup saved yet.';$('sD').showModal()},
+ set:()=>{pend=null;$('s-rs').hidden=true;$('s-name').value=S.name||'';$('s-locp').textContent=S.lat!=null?'Using your saved location.':'Using a rough guess from your time zone.';$('s-msg').textContent=S.bk?'Last backup: '+new Date(S.bk).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'.':'No backup saved yet.';$('sD').showModal();accOpen()},
  loc:()=>{const p=$('s-locp');if(!navigator.geolocation)return p.textContent="This browser can't share a location.";p.textContent='Asking your phone…';navigator.geolocation.getCurrentPosition(g=>{setS({lat:Math.round(g.coords.latitude*10)/10,lon:Math.round(g.coords.longitude*10)/10});p.textContent='Using your saved location.';hero()},()=>{p.textContent="Couldn't get your location. Still using the rough guess."},{timeout:15000})},
  backup:()=>{if(!db)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({app:'day-dial',at:new Date().toISOString(),...db.dump()})],{type:'application/json'}));a.href=u;a.download='day-dial-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);setS({bk:Date.now()});$('s-msg').textContent='Backup saved to your downloads.';stats()},
  restore:()=>{if(!pend||!db)return;try{db.load(pend);$('s-msg').textContent='Restored.'}catch{$('s-msg').textContent="That backup is too large for this browser's storage."}pend=null;$('s-rs').hidden=true},
+ gin:()=>{location.href=API+'/auth/start?ret='+encodeURIComponent(HERE)},
+ gout:()=>{api('out').catch(()=>{});signedOut();accDraw();toast('Signed out. Your tasks stay on this phone.')},
+ cpin:async()=>{if(!inboxUrl)return;try{await navigator.clipboard.writeText(inboxUrl);toast('Address copied')}catch{$('s-in').select();toast('Press and hold the address to copy it.')}},
+ almore:()=>{showUn=!showUn;alDraw()},
+ pickcal:b=>setP(b.dataset.c?{cal:b.dataset.c,nocal:false}:{nocal:true}),
+ aldone:b=>{const a=A.find(x=>x.id===b.dataset.id);if(!a||!can())return;save('alerts/'+a.id,d=>d.update({st:'done'})).then(ok=>ok&&toast('Alert cleared',()=>save('alerts/'+a.id,d=>d.update({st:a.st||'new'}))))},
+ almute:b=>{const a=A.find(x=>x.id===b.dataset.id);if(!a?.key||!can())return;const name=a.src==='whatsapp'&&a.from?.includes(' @ ')?a.from.split(' @ ')[1]:a.from||a.key;save('mutes/'+a.key,d=>d.set({src:a.src,name,at:Date.now()})).then(ok=>ok&&toast('Muted '+name,()=>save('mutes/'+a.key,d=>d.delete())))},
+ altask:b=>{const a=A.find(x=>x.id===b.dataset.id);if(!a)return;openT({title:(a.title||a.text||'').replace(/\s+/g,' ').trim().slice(0,200),notes:'From '+(a.from||'a message')+(a.title&&a.text?': '+a.text:'')});$('tH').textContent='New task'},
+ unmute:b=>{if(can())save('mutes/'+b.dataset.k,d=>d.delete()).then(accDraw)},
  inst:async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch{}dp=null;$('inst').hidden=true}});
 $('s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!db)return;const ok=o=>o&&typeof o==='object'&&!Array.isArray(o);
  try{const o=JSON.parse(await f.text());if(o.app!=='day-dial'||!ok(o.tasks)||!ok(o.projects))throw 0;pend=o;$('s-msg').textContent=`This backup has ${Object.keys(o.tasks).length} task(s) and ${Object.keys(o.projects).length} project(s). Restoring replaces what is on this phone now.`;$('s-rs').hidden=false}
@@ -446,9 +565,20 @@ $('sF').addEventListener('submit',e=>{e.preventDefault();setS({name:$('s-name').
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{dp=null;$('inst').hidden=true});
 function start(){
  boot();
+ const hs=new URLSearchParams(location.hash.slice(1)),err=hs.get('e');let fresh=false;
+ if(hs.get('s')){tok=hs.get('s');try{localStorage.setItem('dial-tok',tok)}catch{}fresh=true}
+ if(fresh||err)history.replaceState(null,'',location.pathname+location.search);
  hint();db=makeDb();
- if(!db){dbs='off';draw()}else{const sub=(n,f)=>db.collection(n).onSnapshot(s=>{f(s.docs.map(x=>({...x.data(),id:x.id})));dbSeen[n]=1;if(dbSeen.tasks&&dbSeen.projects)dbs='ok';draw()});sub('tasks',l=>T=l);sub('projects',l=>P=l)}
+ if(!db){dbs='off';draw()}else{const sub=(n,f)=>db.collection(n).onSnapshot(sn=>{f(sn.docs.map(x=>({...x.data(),id:x.id})));dbSeen[n]=1;if(dbSeen.tasks&&dbSeen.projects)dbs='ok';draw()});
+  sub('tasks',l=>{T=l;if(tok&&ready)calSoon()});sub('projects',l=>P=l);sub('alerts',l=>A=l);sub('mutes',l=>MU=l);sub('prefs',l=>PR=l.find(x=>x.id==='main')||{})}
+ if(tok&&db){try{const c=JSON.parse(localStorage.getItem('dial-cal'));if(c?.events)setCal(c)}catch{}db.sync(true,fresh);pullCal();draw();
+  if(fresh){toast('Signed in. Your tasks are syncing.');api('me').then(m=>{setS({email:m.email});inboxUrl=m.inbox}).catch(()=>{})}}
+ if(err)toast(EMSG[err]||EMSG.google);
  setInterval(draw,30000);
+ const wake=now=>{if(tok&&db&&document.visibilityState==='visible'){db.sync();if(now===true||mcs==='err'||Date.now()-calAt>20000)pullCal()}};
+ setInterval(()=>{if(tok&&db&&document.visibilityState==='visible'){db.sync();if(mcs==='err'||Date.now()-calAt>50000)pullCal()}},30000);
+ document.addEventListener('visibilitychange',wake);addEventListener('online',()=>wake(true));addEventListener('hashchange',()=>{if(/^#[se]=/.test(location.hash))location.reload()});
+ addEventListener('storage',e=>{if(e.key!=='dial-tok')return;tok=e.newValue||null;if(tok&&db){db.sync(true);pullCal()}else{EV={};CL=[];mcs='off'}draw()});
  if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 start();
