@@ -54,7 +54,8 @@ b[dir],span[dir],h2[dir],h3[dir]{unicode-bidi:plaintext;text-align:left}
 #dial::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#22d3ee30 0,#22d3ee12 48%,transparent 70%)}
 #dial svg{position:absolute;inset:0;width:100%;height:100%;display:block}#dialD{position:absolute;inset:0}#handS{pointer-events:none}
 #dial text{fill:#fff;font-family:"Chakra Petch",Inter,system-ui,sans-serif}
-.orbit{transform-origin:150px 150px;animation:spin 90s linear infinite}.orbit.r{animation-duration:60s;animation-direction:reverse}
+#cmp{transform-origin:150px 150px;transition:transform .3s linear,opacity .4s}#cmp .cl{transition:opacity .4s}#cmp.off{opacity:.55}#cmp.off .cl{opacity:0}
+#cmpt{position:absolute;left:-2px;bottom:-10px;z-index:1;min-height:38px;padding:0 14px;background:#06141fd9;color:var(--cy);font-weight:700;font-family:"Chakra Petch",Inter,system-ui,sans-serif;font-size:15px}
 #prog{stroke-dasharray:0 100;transition:stroke-dasharray .8s ease-out,opacity .3s}
 #hand{transform-origin:150px 150px;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 #pingc{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
@@ -83,7 +84,7 @@ b[dir],span[dir],h2[dir],h3[dir]{unicode-bidi:plaintext;text-align:left}
 <header id="top" class="band">
  <div class="hd"><p id="hello">Hello</p><button id="inst" data-act="inst" hidden>Install app</button><button class="ic" data-act="go" data-to="alB" id="alq" hidden><svg class="i" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><b></b></button><button class="ic" data-act="set" id="setb" aria-label="Settings and backup"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div><h1 id="date">Today</h1>
  <div id="hero">
-  <div id="dial"><svg id="deco" viewBox="-24 -24 348 348" aria-hidden="true"></svg><div id="dialD"></div><svg id="handS" viewBox="-24 -24 348 348" aria-hidden="true"><g id="hand"><path d="M150 44V6" stroke="#eaffff" stroke-width="4" stroke-linecap="round"/><circle id="pingc" cx="150" cy="24" r="6" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="150" cy="24" r="5" fill="#22d3ee" stroke="#fff" stroke-width="2"/></g></svg></div>
+  <div id="dial"><svg id="deco" viewBox="-30 -30 360 360" aria-hidden="true"></svg><div id="dialD"></div><svg id="handS" viewBox="-30 -30 360 360" aria-hidden="true"><g id="hand"><path d="M150 44V6" stroke="#eaffff" stroke-width="4" stroke-linecap="round"/><circle id="pingc" cx="150" cy="24" r="6" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="150" cy="24" r="5" fill="#22d3ee" stroke="#fff" stroke-width="2"/></g></svg><button id="cmpt" class="chip" data-act="cmp" hidden></button></div>
   <div id="side">
    <div class="pnl" id="nowP"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><p id="nowl">Right now</p><p id="now">Loading…</p><p id="next"></p></div></div>
    <div class="pnl" id="tiles"></div>
@@ -306,9 +307,9 @@ function hero(){
  let g=`<circle cx="150" cy="150" r="124" fill="none" stroke="#0a2942" stroke-width="20"/><path d="${arc(124,r,s)}" fill="none" stroke="#22d3ee" stroke-opacity=".32" stroke-width="20"/>`;
  for(const e of evs){const a=e.d0<t?0:mo(e.s),b=Math.min(e.d1>t?1440:Math.max(mo(e.e),a+14),1439.9),p=arc(124,a,b);g+=`<path d="${p}" fill="none" stroke="${e.c}" stroke-opacity=".3" stroke-width="30"/><path d="${p}" fill="none" stroke="${e.c}" stroke-width="20"><title>${esc(e.title)}, ${hm(e.s)} to ${hm(e.e)}</title></path>`}
  for(const k of tk){const[x,y]=pt(124,mins(k.time)).split(' ');g+=`<circle cx="${x}" cy="${y}" r="8" fill="${area(k.area)[1]}" stroke="#030a13" stroke-width="3"><title>${esc(k.title)}, ${esc(k.time)}</title></circle>`}
- for(const[h,l]of[[0,'00'],[360,'06'],[720,'12'],[1080,'18']]){const[x,y]=pt(160,h).split(' ');g+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill-opacity=".8">${l}</text>`}
+ for(const[h,l]of[[0,'00'],[360,'06'],[720,'12'],[1080,'18']]){const[x,y]=pt(158,h).split(' ');g+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill-opacity=".8">${l}</text>`}
  g+=`<text x="150" y="152" text-anchor="middle" font-size="46" font-weight="700">${hm(d)}</text><text x="150" y="178" text-anchor="middle" font-size="15" font-weight="600" style="fill:#9cbccf">${n?(op.length?`${dn} of ${n} done`:'All done'):'No tasks today'}</text>`;
- put($('dialD'),`<svg viewBox="-24 -24 348 348" role="img" aria-label="24-hour dial of today: ${evs.length} calendar events, ${tk.length} timed tasks, ${dn} of ${n} tasks done. Sunrise ${m2(r)}, sunset ${m2(s)}.">${g}</svg>`);
+ put($('dialD'),`<svg viewBox="-30 -30 360 360" role="img" aria-label="24-hour dial of today: ${evs.length} calendar events, ${tk.length} timed tasks, ${dn} of ${n} tasks done. Sunrise ${m2(r)}, sunset ${m2(s)}.">${g}</svg>`);
  const pr=$('prog');if(pr){pr.style.strokeDasharray=(n?100*dn/n:0)+' 100';pr.style.opacity=dn?1:0}
  const hd=$('hand');if(hd){ha+=((m/4+180-ha+540)%360)-180;hd.style.transform=`rotate(${ha}deg)`}
 }
@@ -393,6 +394,14 @@ function timerDraw(){const l=tm.end?tm.end-Date.now():0;if(tm.end&&l<=0){clearIn
  const s=Math.max(0,Math.ceil(l/1000));$('w-clock').hidden=!tm.end&&!tm.up;$('w-wave').classList.toggle('on',!!tm.end);$('w-time').textContent=tm.up?'Time is up':pad(Math.floor(s/60))+':'+pad(s%60);$('w-bar').firstElementChild.style.width=(tm.up?100:100-l/15e3)+'%';$('w-tb').textContent=tm.end?'Stop the timer':tm.up?'Another 25 minutes':'Focus on it for 25 minutes'}
 
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Compass: the outer ring turns so that its N points north, read from the phone's own sensor. With no sensor it stays still and unlabelled.
+const PTS=['N','NE','E','SE','S','SW','W','NW'],PTN=['north','north-east','east','south-east','south','south-west','west','north-west'];
+let hdg=null,cr=0,cf=0,cshown=-1;
+function onHead(e){let h=typeof e.webkitCompassHeading==='number'?e.webkitCompassHeading:e.absolute&&typeof e.alpha==='number'?360-e.alpha:null;if(h==null||isNaN(h))return;
+ h=(h+(screen.orientation?.angle||0)+720)%360;hdg=hdg==null?h:(hdg+(((h-hdg+540)%360)-180)*.2+360)%360;if(!cf)cf=requestAnimationFrame(cmpDraw)}
+function cmpDraw(){cf=0;const g=$('cmp');if(!g||hdg==null)return;cr+=((-hdg-cr)%360+540)%360-180;g.style.transform=`rotate(${cr.toFixed(1)}deg)`;g.classList.remove('off');
+ const d=Math.round(hdg)%360;if(d!==cshown){cshown=d;const i=Math.round(d/45)%8,b=$('cmpt');b.hidden=false;b.textContent=PTS[i]+' '+d+'°';b.setAttribute('aria-label',`Compass: facing ${PTN[i]}, ${d} degrees`)}}
+function cmpOn(){addEventListener('deviceorientationabsolute',onHead);addEventListener('deviceorientation',onHead)}
 const ACT={
  tick:b=>{const t=T.find(x=>x.id===b.dataset.id),r=b.closest('.row');if(t&&!t.done&&r&&!calm()&&dbSeen.tasks){r.classList.add('going');setTimeout(()=>tick(t.id),240)}else tick(b.dataset.id)},
  view:b=>{later=b.dataset.v;$('q').value='';laterDraw()},edit:b=>{const t=T.find(x=>x.id===b.dataset.id);t&&openT(t)},dn:()=>{showDone=!showDone;dayDraw()},
@@ -410,6 +419,7 @@ const ACT={
  wlater:()=>{timerStop();W.q.push(W.q[W.i]);W.i++;walkDraw()},
  wtom:async()=>{const id=W.q[W.i];if(!can())return;timerStop();if(await save('tasks/'+id,d=>d.update({due:plus(today(),1),focus:null}))){W.moved++;if(W.q[W.i]===id)W.i++;walkDraw()}},
  wtimer:()=>{tm.end?timerStop():timerStart();timerDraw()},
+ cmp:async()=>{if(hdg!=null)return;let ok=false;try{ok=await window.DeviceOrientationEvent.requestPermission()==='granted'}catch{}if(ok)cmpOn();$('cmpt').textContent='Looking for north…';setTimeout(()=>{if(hdg==null){$('cmpt').hidden=true;toast(ok?"This device isn't sharing a compass reading.":'Compass access was not allowed.')}},ok?3000:0)},
  close:b=>b.closest('dialog').close(),undo:()=>{try{$('toast').hidePopover()}catch{}$('toast').classList.remove('show');undo?.();undo=null}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act]?.(b)});
 $('wD').addEventListener('close',timerStop);$('q').addEventListener('input',laterDraw);$('a-title').addEventListener('input',hint);$('a-area').addEventListener('change',hint);
@@ -429,7 +439,9 @@ function boot(){
  $('a-area').innerHTML=$('t-area').innerHTML=Object.entries(AREAS).map(([k,a])=>`<option value="${k}">${a[0]}</option>`).join('');
  $('cols2').innerHTML=COL.map((c,i)=>`<label style="--c:${c}"><input type="radio" name="pcol" id="pc${i}" aria-label="${['Violet','Pink','Blue','Green','Amber','Magenta'][i]}"><i></i></label>`).join('');
  let tk='';for(let i=0;i<96;i++){const a=i*3.75*Math.PI/180,r0=i%4?141:138,x=Math.sin(a),y=-Math.cos(a);tk+=`M${(150+r0*x).toFixed(1)} ${(150+r0*y).toFixed(1)}L${(150+146*x).toFixed(1)} ${(150+146*y).toFixed(1)}`}
- $('deco').innerHTML=`<path d="${tk}" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5" fill="none"/><circle class="orbit" cx="150" cy="150" r="170" fill="none" stroke="#22d3ee" stroke-opacity=".45" stroke-width="2" stroke-dasharray="150 60 40 120 220 90" stroke-linecap="round"/><circle class="orbit r" cx="150" cy="150" r="76" fill="none" stroke="#22d3ee" stroke-opacity=".3" stroke-width="3" stroke-dasharray="44 16"/><circle cx="150" cy="150" r="96" fill="none" stroke="#123248" stroke-width="7"/><circle id="prog" cx="150" cy="150" r="96" fill="none" stroke="#2ee59d" stroke-width="7" stroke-linecap="round" pathLength="100" transform="rotate(-90 150 150)" style="opacity:0"/>`;
+ const cp=(R,d)=>{const a=d*Math.PI/180;return(150+R*Math.sin(a)).toFixed(1)+' '+(150-R*Math.cos(a)).toFixed(1)};let ring='';for(let q=0;q<360;q+=90)ring+=`M${cp(172,q+(q?7:14))}A172 172 0 0 1 ${cp(172,q+(q===270?76:83))}`;for(let d=15;d<360;d+=15)if(d%90)ring+=`M${cp(d%45?170:168,d)}L${cp(d%45?174:176,d)}`;
+ $('deco').innerHTML=`<path d="${tk}" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5" fill="none"/><g id="cmp" class="off"><path d="${ring}" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1.5" fill="none" stroke-linecap="round"/>${[['N',0],['E',90],['S',180],['W',270]].map(([t,a])=>`<text class="cl" x="150" y="-22" text-anchor="middle" dominant-baseline="central" font-size="${a?13:17}" font-weight="700" transform="rotate(${a} 150 150)" style="fill:${a?'#cfe9f7':'#ff6b8a'}">${t}</text>`).join('')}<path class="cl" d="M${cp(172,-12)}A172 172 0 0 1 ${cp(172,-5)}M${cp(172,5)}A172 172 0 0 1 ${cp(172,12)}" stroke="#ff6b8a" stroke-width="3" fill="none" stroke-linecap="round"/></g><circle cx="150" cy="150" r="76" fill="none" stroke="#22d3ee" stroke-opacity=".3" stroke-width="3" stroke-dasharray="44 16"/><circle cx="150" cy="150" r="96" fill="none" stroke="#123248" stroke-width="7"/><circle id="prog" cx="150" cy="150" r="96" fill="none" stroke="#2ee59d" stroke-width="7" stroke-linecap="round" pathLength="100" transform="rotate(-90 150 150)" style="opacity:0"/>`;
+ cmpOn();if(typeof window.DeviceOrientationEvent?.requestPermission==='function'&&matchMedia('(pointer:coarse)').matches&&!window.claude)setTimeout(()=>{if(hdg==null){$('cmpt').hidden=false;$('cmpt').textContent='Turn on compass'}},2500);
  const nav={top:'n-top',dayS:'n-dayS',laterS:'n-dayS',proj:'n-proj',wkS:'n-wkS'};
  if('IntersectionObserver'in window){const inView=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#dock [aria-current]').forEach(x=>x.removeAttribute('aria-current'));$(nav[e.target.id])?.setAttribute('aria-current','true')}},{rootMargin:'-35% 0px -55% 0px'});Object.keys(nav).forEach(i=>$(i)&&inView.observe($(i)))}
 }
