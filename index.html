@@ -449,7 +449,7 @@ function boot(){
 const API='https://ajrrmropskvutjizulkb.supabase.co/functions/v1/daydial',HERE=location.origin+location.pathname.replace(/index\.html$/,'');
 const PAL=['#fbbf24','#2ee59d','#38bdf8','#f472b6','#a78bfa','#fb923c'],gdel=new Set(),flap={};
 const EMSG={setup:"Google sign-in isn't switched on yet.",denied:'Sign-in was cancelled.',scope:'Google Calendar access was not given, so sign-in stopped. Try again and allow the calendar.',owner:'This planner belongs to a different Google account.',google:'Google sign-in did not finish. Try again.'};
-let tok=null,A=[],MU=[],PR={},CL=[],showUn=false,calBusy=false,calAgain=false,calAt=0,calT=0,syncAt=0,inboxUrl='',pend=null,dp=null;
+let tok=null,A=[],MU=[],PR={},CL=[],showUn=false,calBusy=false,calAgain=false,calAt=0,calT=0,syncAt=0,inboxUrl='',ME={},vkey=null,mySub=null,pend=null,dp=null;
 try{tok=localStorage.getItem('dial-tok')||null}catch{}
 async function api(op,b={}){
  if(!tok)throw{code:'auth'};let r;
@@ -542,6 +542,15 @@ function alDraw(){
  $('al-more').hidden=!un.length;$('al-more').textContent=`${un.length} new ${un.length>1?'messages':'message'} not checked yet${showUn?', hide':', show'}`;$('al-more').setAttribute('aria-expanded',showUn);
  $('al-u').hidden=!showUn||!un.length;put($('al-u'),showUn?un.slice(0,40).map(alRow).join(''):'')}
 const syncLine=()=>(syncAt?'Last synced at '+hm(new Date(syncAt))+'.':'Syncing…')+(db?.pending()?` ${db.pending()} change${db.pending()>1?'s':''} waiting to go up.`:'');
+const pushCan='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ub=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+// Which notifications this phone already has, and a quiet re-registration so the service keeps this phone on its list.
+async function pushLook(again){if(!pushCan||!tok)return;try{const reg=await navigator.serviceWorker.ready;mySub=await reg.pushManager.getSubscription();if(!vkey)vkey=(await api('pushkey')).key;if(again&&mySub&&Notification.permission==='granted')await api('pushsub',{sub:mySub.toJSON()})}catch{}}
+function ntHtml(){
+ const chk=`<p class="sm" id="s-sm">${ME.smart?'Instant check is on. New messages are judged the moment they arrive.':'Instant check is off. New messages are checked about once an hour.'}</p>`;
+ if(!pushCan)return chk+`<p class="sm" id="s-nn">${ios?'To get notifications on an iPhone, add Day dial to your Home Screen and open it from there.':'This browser cannot show notifications from Day dial.'}</p>`;
+ if(Notification.permission==='denied')return chk+`<p class="sm" id="s-nn">Notifications from Day dial are blocked in this phone's settings. Allow them there, then come back.</p>`;
+ return chk+(mySub&&Notification.permission==='granted'?'<p class="sm" id="s-nn">Notifications are on for this phone.</p><button type="button" class="quiet" data-act="pushtest" id="s-pt">Send a test notification</button><button type="button" class="quiet" data-act="pushoff" id="s-pf">Turn off notifications on this phone</button>':'<button type="button" class="go" data-act="pushon" id="s-pn">Turn on notifications on this phone</button>')}
 function accDraw(){
  const el=$('s-acc');
  if(!tok){el.innerHTML=`<p class="sm">Sign in with Google to keep your tasks safe online, sync them with Google Calendar both ways, and get alerts from email and messages.</p><button type="button" class="go" data-act="gin" id="s-gin">Sign in with Google</button>`;$('s-where').textContent='Until you sign in, your tasks and projects are stored on this phone only. Save a backup now and then.';return}
@@ -551,10 +560,11 @@ function accDraw(){
  ${w.length?`<label>Tasks go to this calendar<select id="s-calid">${w.map(c=>`<option value="${esc(c.id)}" ${(PR.cal?c.id===PR.cal:c.primary)?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`:''}
  ${CL.length?`<fieldset><legend>Calendars to show</legend>${CL.map(c=>`<label class="chk"><input type="checkbox" data-cal="${esc(c.id)}" ${shown.includes(c.id)?'checked':''}><span dir="auto">${esc(c.name)}</span></label>`).join('')}</fieldset>`:''}
  <label>Forwarding address for WhatsApp and SMS<input id="s-in" readonly value="${esc(inboxUrl)}" placeholder="Loading…"></label><button type="button" class="quiet" data-act="cpin" id="s-cp">Copy the address</button>
+ ${ntHtml()}
  <div id="s-mu">${MU.length?`<p class="sm">Muted senders</p><ul>${MU.map(m=>`<li><span dir="auto">${esc(m.name||m.id)}</span><button type="button" class="quiet" data-act="unmute" data-k="${esc(m.id)}">Unmute</button></li>`).join('')}</ul>`:'<p class="sm">No muted senders.</p>'}</div>
  <button type="button" class="quiet" data-act="gout" id="s-out">Sign out</button>`;
  $('s-where').textContent='Your tasks and projects are stored on this phone and in your private online store.'}
-function accOpen(){accDraw();if(tok)api('me').then(m=>{setS({email:m.email});inboxUrl=m.inbox;if(!m.google&&mcs!=='re'){mcs='re';draw()}accDraw()}).catch(()=>{})}
+function accOpen(){accDraw();if(tok)pushLook().then(accDraw);if(tok)api('me').then(m=>{ME=m;setS({email:m.email});inboxUrl=m.inbox;if(!m.google&&mcs!=='re'){mcs='re';draw()}accDraw()}).catch(()=>{})}
 const setP=o=>{if(!can())return;const{id,...cur}=PR;save('prefs/main',d=>d.set({...cur,...o})).then(()=>calSoon(300))};
 $('s-acc').addEventListener('change',e=>{const t=e.target;if(t.id==='s-cal')setP(t.checked?{nocal:false,cal:PR.cal||$('s-calid')?.value||CL.find(c=>c.primary)?.id||'primary'}:{nocal:true});else if(t.id==='s-calid')setP({cal:t.value});else if(t.dataset.cal)setP({show:[...$('s-acc').querySelectorAll('[data-cal]')].filter(x=>x.checked).map(x=>x.dataset.cal)})});
 Object.assign(ACT,{
@@ -564,7 +574,15 @@ Object.assign(ACT,{
  backup:()=>{if(!db)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({app:'day-dial',at:new Date().toISOString(),...db.dump()})],{type:'application/json'}));a.href=u;a.download='day-dial-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);setS({bk:Date.now()});$('s-msg').textContent='Backup saved to your downloads.';stats()},
  restore:()=>{if(!pend||!db)return;try{db.load(pend);$('s-msg').textContent='Restored.'}catch{$('s-msg').textContent="That backup is too large for this browser's storage."}pend=null;$('s-rs').hidden=true},
  gin:()=>{location.href=API+'/auth/start?ret='+encodeURIComponent(HERE)},
- gout:()=>{api('out').catch(()=>{});signedOut();accDraw();toast('Signed out. Your tasks stay on this phone.')},
+ gout:()=>{const sub=mySub;mySub=null;ME={};(sub?api('pushoff',{endpoint:sub.endpoint}).catch(()=>{}).then(()=>sub.unsubscribe()).catch(()=>{}):Promise.resolve()).then(()=>api('out')).catch(()=>{}).then(()=>{signedOut();accDraw();toast('Signed out. Your tasks stay on this phone.')})},
+ pushon:async()=>{if(!pushCan||!can())return;try{
+   if(await Notification.requestPermission()!=='granted'){accDraw();return toast('Notifications were not allowed.')}
+   const reg=await navigator.serviceWorker.ready;if(!vkey)vkey=(await api('pushkey')).key;
+   const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub(vkey)});
+   await api('pushsub',{sub:sub.toJSON()});mySub=sub;accDraw();toast('Notifications are on for this phone.')
+  }catch{accDraw();toast('Notifications could not be turned on. Try again.')}},
+ pushoff:async()=>{const sub=mySub;mySub=null;try{if(sub){await api('pushoff',{endpoint:sub.endpoint});await sub.unsubscribe()}}catch{}accDraw();toast('Notifications are off for this phone.')},
+ pushtest:async()=>{try{const x=await api('pushtest');toast(x.sent?'Test sent. It should arrive in a few seconds.':'The test did not go out. Turn notifications off and on again.')}catch{toast('The test did not go out. Check your connection.')}},
  cpin:async()=>{if(!inboxUrl)return;try{await navigator.clipboard.writeText(inboxUrl);toast('Address copied')}catch{$('s-in').select();toast('Press and hold the address to copy it.')}},
  almore:()=>{showUn=!showUn;alDraw()},
  pickcal:b=>setP(b.dataset.c?{cal:b.dataset.c,nocal:false}:{nocal:true}),
@@ -595,6 +613,8 @@ function start(){
  document.addEventListener('visibilitychange',wake);addEventListener('online',()=>wake(true));addEventListener('hashchange',()=>{if(/^#[se]=/.test(location.hash))location.reload()});
  addEventListener('storage',e=>{if(e.key!=='dial-tok')return;tok=e.newValue||null;if(tok&&db){db.sync(true);pullCal()}else{EV={};CL=[];mcs='off'}draw()});
  if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='sync'&&tok&&db)db.sync()});
+ if(tok)pushLook(true);
 }
 start();
 }
