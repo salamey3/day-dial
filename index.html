@@ -39,7 +39,7 @@ b[dir],span[dir],h2[dir],h3[dir]{unicode-bidi:plaintext;text-align:left}
 .alb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.alb .quiet{padding:0 10px}.alb .go{margin-left:auto;min-height:44px;padding:0 16px}
 #alq{position:relative;margin-left:auto;color:var(--warn)}#alq b{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--warn);color:#02131c;font:700 13px/20px "Chakra Petch",Inter,system-ui,sans-serif;padding:0 5px}#alq:not([hidden])~#setb,#inst:not([hidden])~#alq{margin-left:0}
 #pick{background:#081c2d;border:1px dashed var(--edge);border-radius:16px;padding:14px;margin-top:12px}#pick p{font-weight:600}#pick div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}a.quiet{display:inline-grid;place-items:center;text-decoration:none;color:inherit}
-#al-l:empty{display:none}#al-more{width:100%;margin-top:8px}
+#al-l:empty,#al-s:empty{display:none}.alh{font:600 13px/1.3 "Chakra Petch",Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:14px 0 0}#al-more{width:100%;margin-top:8px}
 #s-acc{display:grid;gap:10px}#s-acc fieldset{border:0;margin:0;padding:0;display:grid}#s-acc legend{font-size:14px;font-weight:600;color:var(--soft);padding:0}#s-acc label{font-size:14px;font-weight:600;display:grid;gap:4px;color:var(--soft)}#s-acc label.chk{display:flex;font-size:15px;color:var(--ink)}
 #s-mu li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -93,7 +93,7 @@ b[dir],span[dir],h2[dir],h3[dir]{unicode-bidi:plaintext;text-align:left}
   </div>
  </div>
 </header>
-<div class="band" id="alB" hidden><section class="pnl" id="alS" aria-labelledby="alH"><div class="hd"><h2 class="st" id="alH"><svg class="i" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>Alerts</h2><span class="chip" id="al-n" style="margin-left:auto"></span></div><ul id="al-l"></ul><button class="quiet" id="al-more" data-act="almore" hidden></button><ul id="al-u" hidden></ul></section></div>
+<div class="band" id="alB" hidden><section class="pnl" id="alS" aria-labelledby="alH"><div class="hd"><h2 class="st" id="alH"><svg class="i" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>Alerts</h2><span class="chip" id="al-n" style="margin-left:auto"></span></div><ul id="al-l"></ul><h3 class="alh" id="al-sh" hidden>Message summaries</h3><ul id="al-s"></ul><button class="quiet" id="al-more" data-act="almore" hidden></button><ul id="al-u" hidden></ul></section></div>
 
 <style>
 #areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 4px}
@@ -531,10 +531,13 @@ const SRC={email:['Email','#38bdf8','M4 6h16v12H4zM4 7l8 6 8-6'],whatsapp:['What
 const muted=a=>!!a.key&&MU.some(m=>m.id===a.key),byNew=(a,b)=>(b.at||0)-(a.at||0);
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':fd(iso(new Date(t)))};
 function alRow(a){const c=SRC[a.src]||['Message','#a78bfa',SRC.sms[2]],k=esc(a.id),link=typeof a.link==='string'&&/^https:\/\/mail\.google\.com\//.test(a.link);
- return `<li class="al" style="--c:${c[1]}"><span class="tic">${I(c[2])}</span><div><b dir="auto">${esc(a.from||c[0])}</b>${a.title?`<span class="alt" dir="auto">${esc(a.title)}</span>`:''}${a.text?`<span class="alt" dir="auto">${esc(a.text)}</span>`:''}<span class="alw">${esc([c[0],a.why,a.at?ago(a.at):''].filter(Boolean).join(' · '))}</span></div><div class="alb">${link?`<a class="quiet" id="ao-${k}" href="${esc(a.link)}" target="_blank" rel="noopener">Open</a>`:''}<button class="quiet" id="at-${k}" data-act="altask" data-id="${k}">Add as task</button>${a.key?`<button class="quiet" id="am-${k}" data-act="almute" data-id="${k}">Mute sender</button>`:''}<button class="go" id="ad-${k}" data-act="aldone" data-id="${k}">Done</button></div></li>`}
+ return `<li class="al" style="--c:${c[1]}"><span class="tic">${I(c[2])}</span><div><b dir="auto">${esc(a.from||c[0])}</b>${a.title?`<span class="alt" dir="auto">${esc(a.title)}</span>`:''}${a.text?`<span class="alt" dir="auto">${esc(a.text)}</span>`:''}<span class="alw">${esc([a.acct||c[0],a.why,a.at?ago(a.at):''].filter(Boolean).join(' · '))}</span></div><div class="alb">${link?`<a class="quiet" id="ao-${k}" href="${esc(a.link)}" target="_blank" rel="noopener">Open</a>`:''}<button class="quiet" id="at-${k}" data-act="altask" data-id="${k}">Add as task</button>${a.key?`<button class="quiet" id="am-${k}" data-act="almute" data-id="${k}">Mute sender</button>`:''}<button class="go" id="ad-${k}" data-act="aldone" data-id="${k}">Done</button></div></li>`}
+function sumRow(a){const c=/whats/i.test(a.acct||'')?SRC.whatsapp:SRC.sms,k=esc(a.id);
+ return `<li class="al" style="--c:${c[1]}"><span class="tic">${I(c[2])}</span><div><b dir="auto">${esc(a.acct||'Messages')}</b><span class="alt" dir="auto">${esc(a.text||'')}</span><span class="alw">${esc([a.n?a.n+(a.n>1?' messages':' message'):'',a.at?ago(a.at):''].filter(Boolean).join(' · '))}</span></div><div class="alb"><button class="go" id="ad-${k}" data-act="aldone" data-id="${k}">Done</button></div></li>`}
 function alDraw(){
- const live=A.filter(a=>a.st!=='done'&&!muted(a)),imp=live.filter(a=>a.imp===true).sort(byNew),un=live.filter(a=>a.imp==null).sort(byNew);
- $('alB').hidden=!tok||!(imp.length+un.length);$('alq').hidden=!tok||!imp.length;$('alq').lastElementChild.textContent=imp.length;$('alq').setAttribute('aria-label',`${imp.length} ${imp.length>1?'alerts need':'alert needs'} you`);$('al-n').textContent=imp.length?imp.length+(imp.length>1?' need you':' needs you'):'Nothing urgent';
+ const live=A.filter(a=>a.st!=='done'&&!muted(a)),imp=live.filter(a=>a.imp===true&&a.src!=='summary').sort(byNew),un=live.filter(a=>a.imp==null&&a.src!=='summary').sort(byNew),sums=live.filter(a=>a.src==='summary').sort(byNew);
+ $('al-sh').hidden=!sums.length;put($('al-s'),sums.slice(0,8).map(sumRow).join(''));
+ $('alB').hidden=!tok||!(imp.length+un.length+sums.length);$('alq').hidden=!tok||!imp.length;$('alq').lastElementChild.textContent=imp.length;$('alq').setAttribute('aria-label',`${imp.length} ${imp.length>1?'alerts need':'alert needs'} you`);$('al-n').textContent=imp.length?imp.length+(imp.length>1?' need you':' needs you'):'Nothing urgent';
  put($('al-l'),imp.slice(0,30).map(alRow).join(''));
  $('al-more').hidden=!un.length;$('al-more').textContent=`${un.length} new ${un.length>1?'messages':'message'} not checked yet${showUn?', hide':', show'}`;$('al-more').setAttribute('aria-expanded',showUn);
  $('al-u').hidden=!showUn||!un.length;put($('al-u'),showUn?un.slice(0,40).map(alRow).join(''):'')}
@@ -565,7 +568,7 @@ Object.assign(ACT,{
  cpin:async()=>{if(!inboxUrl)return;try{await navigator.clipboard.writeText(inboxUrl);toast('Address copied')}catch{$('s-in').select();toast('Press and hold the address to copy it.')}},
  almore:()=>{showUn=!showUn;alDraw()},
  pickcal:b=>setP(b.dataset.c?{cal:b.dataset.c,nocal:false}:{nocal:true}),
- aldone:b=>{const a=A.find(x=>x.id===b.dataset.id);if(!a||!can())return;save('alerts/'+a.id,d=>d.update({st:'done'})).then(ok=>ok&&toast('Alert cleared',()=>save('alerts/'+a.id,d=>d.update({st:a.st||'new'}))))},
+ aldone:b=>{const a=A.find(x=>x.id===b.dataset.id);if(!a||!can())return;save('alerts/'+a.id,d=>d.update({st:'done'})).then(ok=>ok&&toast(a.src==='summary'?'Summary cleared':'Alert cleared',()=>save('alerts/'+a.id,d=>d.update({st:a.st||'new'}))))},
  almute:b=>{const a=A.find(x=>x.id===b.dataset.id);if(!a?.key||!can())return;const name=a.src==='whatsapp'&&a.from?.includes(' @ ')?a.from.split(' @ ')[1]:a.from||a.key;save('mutes/'+a.key,d=>d.set({src:a.src,name,at:Date.now()})).then(ok=>ok&&toast('Muted '+name,()=>save('mutes/'+a.key,d=>d.delete())))},
  altask:b=>{const a=A.find(x=>x.id===b.dataset.id);if(!a)return;openT({title:(a.title||a.text||'').replace(/\s+/g,' ').trim().slice(0,200),notes:'From '+(a.from||'a message')+(a.title&&a.text?': '+a.text:'')});$('tH').textContent='New task'},
  unmute:b=>{if(can())save('mutes/'+b.dataset.k,d=>d.delete()).then(accDraw)},
